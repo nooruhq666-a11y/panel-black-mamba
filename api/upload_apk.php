@@ -19,6 +19,11 @@ if (!isset($_FILES['apk']) || $_FILES['apk']['error'] !== UPLOAD_ERR_OK) {
 }
 
 $filename = basename($_FILES['apk']['name']);
+
+// 🔧 Utilise le nom fourni dans POST s'il existe
+if (!empty($_POST['name'])) {
+    $filename = preg_replace('/[^A-Za-z0-9._-]/', '_', $_POST['name']) . '.apk';
+}
 if (strtolower(pathinfo($filename, PATHINFO_EXTENSION)) !== 'apk') {
     echo json_encode(['ok' => false, 'error' => 'not .apk']); exit;
 }
